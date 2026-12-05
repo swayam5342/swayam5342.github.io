@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://github.swayam.li/sitemap.xml
