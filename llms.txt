@@ -1,0 +1,20 @@
+# Swayam's projects
+
+> Live project pages by Swayam, a cybersecurity and backend developer: Go systems tools, MCP servers, simulations and web apps.
+
+- Portfolio: https://www.swayam.li
+- GitHub: https://github.com/swayam5342
+
+## Projects
+
+- [api2mcp](https://github.swayam.li/api2mcp/): Serve any OpenAPI 3.x / Swagger 2.x API as a local MCP (Model Context Protocol) server over stdio, proxying tool calls to the upstream HTTP API.
+- [boid](https://github.swayam.li/boid/): a simulator for boids flocking algorithm in go
+- [crawler](https://github.swayam.li/crawler/): A web crawler that backs off: a self-hosted Go crawler that obeys robots.txt, paces each domain, retries with backoff, resumes after a crash, and is steered from a Next.js dashboard.
+- [dextro site](https://github.swayam.li/dextro-site/): Homepage and privacy policy for dextro
+- [dnsr](https://github.swayam.li/dnsr/): A DNS resolver in Go built from scratch: its own wire-format codec, iterative resolution from the root servers, DNSSEC validation, and a recursive server over UDP, TCP and DNS over TLS.
+- [Folio](https://github.swayam.li/Folio/): NotebookLM-style app for asking questions about your PDFs, with every claim cited back to the page. FastAPI, pgvector and React.
+- [game of life](https://github.swayam.li/game_of_life/): Conway's Game of Life in Go with Ebitengine, running in the browser via WebAssembly. Draw cells, pause and change the speed.
+- [grain](https://github.swayam.li/grain/): A small falling-sand sandbox
+- [plugit](https://plugit.swayam.li/): Turn any REST API (OpenAPI, Swagger, Postman) into a curated, safe MCP server for Claude, Codex, Cursor and VS Code. One local Go binary, no telemetry.
+- [sandboxd](https://sandboxd.swayam.li/): Run code you don't trust: a Go daemon that compiles and runs untrusted code in any configured language inside NsJail, as user nobody, with no network, behind a JSON API.
+- [SGD](https://sdg.swayam.li/): Stop one busy job from slowing every other job: per-job budgets for expensive Linux system calls, built on seccomp user notification. No kernel module, no root to enforce.

@@ -14,13 +14,14 @@ curl -V | grep -q Schannel && CURL+=(--ssl-no-revoke) # Windows curl fails revoc
 
 esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' <<<"$1"; }
 
-urls=() subs=() items=()
+urls=() subs=() items=() llms=()
 while IFS=$'\t' read -r name desc; do
   [[ $EXCLUDE == *" $name "* ]] && continue
   # The Pages API needs Pages access on each repo, which GITHUB_TOKEN lacks; the github.io redirect gives the same final URL.
   read -r code url < <("${CURL[@]}" -IL -o /dev/null -w '%{http_code} %{url_effective}' "https://$OWNER.github.io/$name/") || true
   if [[ $code != 200 ]]; then echo "skipped $name: HTTP $code at $url" >&2; continue; fi
   items+=("    <li><a href=\"$url\">$(esc "${name//[-_]/ }")</a>${desc:+ <span>$(esc "$desc")</span>}</li>")
+  llms+=("- [${name//[-_]/ }]($url)${desc:+: $desc}")
   [[ $url == "$SITE/"* ]] || continue # has its own custom domain: linked above, not in our sitemap
   # Use the project's own sitemap only if every <loc> is under its URL; Google drops cross-host entries.
   sm=$("${CURL[@]}" "${url}sitemap.xml" || true)
@@ -59,4 +60,18 @@ BLOCK=$(printf '%s\n' "${items[@]}") awk '
   /projects:end/   { skip = 0 }
   !skip' index.html >index.html.tmp
 mv index.html.tmp index.html
+
+# https://llmstxt.org
+{
+  echo "# Swayam's projects"
+  echo
+  echo "> Live project pages by Swayam, a cybersecurity and backend developer: Go systems tools, MCP servers, simulations and web apps."
+  echo
+  echo "- Portfolio: https://www.swayam.li"
+  echo "- GitHub: https://github.com/swayam5342"
+  echo
+  echo "## Projects"
+  echo
+  printf '%s\n' "${llms[@]}"
+} >llms.txt
 echo "sitemap: $((${#urls[@]} + 1)) urls, ${#subs[@]} project sitemaps; projects listed: ${#items[@]}"
