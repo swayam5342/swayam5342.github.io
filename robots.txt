@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
 Sitemap: https://github.swayam.li/sitemap.xml
+
+# LLM-readable index of the projects (https://llmstxt.org)
+# llms.txt: https://github.swayam.li/llms.txt

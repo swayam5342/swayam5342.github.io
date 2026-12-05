@@ -39,7 +39,7 @@ grep -q 'projects:start' index.html && grep -q 'projects:end' index.html || { ec
 urlset() {
   echo '<?xml version="1.0" encoding="UTF-8"?>'
   echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-  for u in "$SITE/" "${urls[@]}"; do echo "  <url><loc>$u</loc></url>"; done
+  for u in "$SITE/" "$SITE/llms.txt" "${urls[@]}"; do echo "  <url><loc>$u</loc></url>"; done
   echo '</urlset>'
 }
 if ((${#subs[@]})); then
@@ -74,4 +74,4 @@ mv index.html.tmp index.html
   echo
   printf '%s\n' "${llms[@]}"
 } >llms.txt
-echo "sitemap: $((${#urls[@]} + 1)) urls, ${#subs[@]} project sitemaps; projects listed: ${#items[@]}"
+echo "sitemap: $((${#urls[@]} + 2)) urls, ${#subs[@]} project sitemaps; projects listed: ${#items[@]}"
