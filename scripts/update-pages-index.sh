@@ -20,7 +20,7 @@ while IFS=$'\t' read -r name desc; do
   # The Pages API needs Pages access on each repo, which GITHUB_TOKEN lacks; the github.io redirect gives the same final URL.
   read -r code url < <("${CURL[@]}" -IL -o /dev/null -w '%{http_code} %{url_effective}' "https://$OWNER.github.io/$name/") || true
   if [[ $code != 200 ]]; then echo "skipped $name: HTTP $code at $url" >&2; continue; fi
-  items+=("    <li><a href=\"$url\">$(esc "$name")</a>${desc:+ &mdash; $(esc "$desc")}</li>")
+  items+=("    <li><a href=\"$url\">$(esc "${name//[-_]/ }")</a>${desc:+ <span>$(esc "$desc")</span>}</li>")
   [[ $url == "$SITE/"* ]] || continue # has its own custom domain: linked above, not in our sitemap
   # Use the project's own sitemap only if every <loc> is under its URL; Google drops cross-host entries.
   sm=$("${CURL[@]}" "${url}sitemap.xml" || true)

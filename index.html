@@ -6,105 +6,174 @@
   <title>Swayam | Projects</title>
   <meta name="description" content="Project pages by Swayam: Go systems tools, MCP servers, simulations and web apps, each with a link to its live site.">
   <link rel="canonical" href="https://github.swayam.li/">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1a1b26">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    /* Tokyo Night, same palette as the GitHub profile card */
+    :root {
+      --bg: #1a1b26;
+      --panel: #16161e;
+      --line: #292e42;
+      --fg: #c0caf5;
+      --dim: #9aa5ce;
+      --blue: #7aa2f7;
+      --cyan: #7dcfff;
+      --orange: #ff9e64;
+      --green: #9ece6a;
+      --sel: #283457;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #e1e2e7;
+        --panel: #d5d6db;
+        --line: #c4c8da;
+        --fg: #3760bf;
+        --dim: #4c5a8a;
+        --blue: #2e7de9;
+        --cyan: #007197;
+        --orange: #965027;
+        --green: #4f6f1f;
+        --sel: #b7c1e3;
+      }
+    }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: #f9f9f9;
-      color: #333;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.6 'JetBrains Mono', Consolas, monospace;
     }
-    header {
-      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-      color: white;
-      text-align: center;
-      padding: 5rem 1rem 3rem 1rem;
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 16px 3rem;
     }
-    header h1 {
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    /* neofetch */
+    .fetch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .fetch pre {
       margin: 0;
-      font-size: 3rem;
+      color: var(--blue);
+      font: 700 clamp(9px, 2.6vw, 15px)/1.05 'JetBrains Mono', Consolas, monospace;
     }
-    header p {
-      margin-top: 1rem;
-      font-size: 1.2rem;
-    }
-    section {
-      padding: 3rem 1rem;
-      max-width: 900px;
-      margin: auto;
-    }
+    .fetch dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 1.25rem; }
+    .fetch .who { margin: 0 0 .4rem; padding-bottom: .4rem; border-bottom: 1px dashed var(--line); font-weight: 700; }
+    .fetch .who span { color: var(--blue); }
+    .fetch dt { color: var(--orange); }
+    .fetch dd { margin: 0; color: var(--cyan); }
+
+    /* prompt headings */
     h2 {
-      color: #6a11cb;
-      margin-bottom: 1rem;
+      font-size: 1rem;
+      margin: 3.5rem 0 1rem;
+      color: var(--fg);
     }
-    ul {
-      list-style-type: none;
-      padding: 0;
+    h2::before { content: "$ "; color: var(--green); }
+
+    /* ls output, generated rows: <li><a>name</a> <span>desc</span></li> */
+    .projects ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .projects li {
+      display: grid;
+      grid-template-columns: 15ch 1fr;
+      gap: 1.5rem;
+      padding: .7rem .75rem;
+      border-bottom: 1px solid var(--line);
     }
-    ul li {
-      margin-bottom: 0.5rem;
+    .projects li:hover, .projects li:focus-within { background: var(--sel); }
+    .projects li a { font-weight: 700; }
+    .projects li span { color: var(--dim); }
+
+    .contact dl { margin: 0; display: grid; grid-template-columns: 8ch 1fr; row-gap: .25rem; }
+    .contact dt { color: var(--orange); }
+    .contact dd { margin: 0; }
+
+    footer { margin-top: 3.5rem; color: var(--dim); }
+    .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--fg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .cursor { animation: blink 1.1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
     }
-    .projects a, .contact a {
-      color: #2575fc;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      font-size: 0.9rem;
-      color: #777;
+
+    @media (max-width: 600px) {
+      main { padding-top: 2rem; }
+      .fetch { padding: 1.25rem; }
+      .projects li { grid-template-columns: 1fr; gap: .15rem; padding-inline: .25rem; }
     }
   </style>
 </head>
 <body>
+<main>
 
-<header>
-  <h1>Swayam</h1>
-  <p>Cybersecurity | Programming | Building Cool Stuff</p>
+<header class="fetch">
+  <h1 class="sr">Swayam</h1>
+<pre aria-hidden="true">
+ ████ █   █  ███  █   █  ███  █   █
+█     █   █ █   █  █ █  █   █ ██ ██
+ ███  █ █ █ █████   █   █████ █ █ █
+    █ ██ ██ █   █   █   █   █ █   █
+████  █   █ █   █   █   █   █ █   █
+</pre>
+  <div>
+    <p class="who">swayam<span>@</span>github</p>
+    <dl>
+      <dt>role</dt><dd>cybersecurity &amp; backend dev</dd>
+      <dt>stack</dt><dd>go, python, typescript, linux</dd>
+      <dt>learning</dt><dd>rust, offensive security</dd>
+      <dt>from</dt><dd>india</dd>
+      <dt>fuel</dt><dd>coffee</dd>
+    </dl>
+  </div>
 </header>
 
-<section class="about">
-  <h2>About Me</h2>
-  <p>Hello! I'm <strong>Swayam</strong>, a passionate developer and cybersecurity enthusiast. 
-    I love exploring tech, building software, and learning how systems work at a deep level. 
-    When I'm not coding, you'll find me reading, working on side projects, or diving into new tech trends.
-  </p>
-</section>
-
 <section class="projects">
-  <h2>Projects</h2>
+  <h2>ls ~/projects</h2>
   <ul>
     <!-- projects:start (generated by scripts/update-pages-index.sh) -->
-    <li><a href="https://github.swayam.li/api2mcp/">api2mcp</a> &mdash; Serve any OpenAPI 3.x / Swagger 2.x API as a local MCP (Model Context Protocol) server over stdio, proxying tool calls to the upstream HTTP API.</li>
-    <li><a href="https://github.swayam.li/boid/">boid</a> &mdash; a simulator for boids flocking algorithm in go</li>
-    <li><a href="https://github.swayam.li/crawler/">crawler</a> &mdash; A web crawler that backs off: a self-hosted Go crawler that obeys robots.txt, paces each domain, retries with backoff, resumes after a crash, and is steered from a Next.js dashboard.</li>
-    <li><a href="https://github.swayam.li/dextro-site/">dextro-site</a> &mdash; Homepage and privacy policy for dextro</li>
-    <li><a href="https://github.swayam.li/dnsr/">dnsr</a> &mdash; A DNS resolver in Go built from scratch: its own wire-format codec, iterative resolution from the root servers, DNSSEC validation, and a recursive server over UDP, TCP and DNS over TLS.</li>
-    <li><a href="https://github.swayam.li/Folio/">Folio</a> &mdash; NotebookLM-style app for asking questions about your PDFs, with every claim cited back to the page. FastAPI, pgvector and React.</li>
-    <li><a href="https://github.swayam.li/game_of_life/">game_of_life</a></li>
-    <li><a href="https://github.swayam.li/grain/">grain</a> &mdash; A small falling-sand sandbox</li>
-    <li><a href="https://plugit.swayam.li/">plugit</a> &mdash; Turn any REST API (OpenAPI, Swagger, Postman) into a curated, safe MCP server for Claude, Codex, Cursor and VS Code. One local Go binary, no telemetry.</li>
-    <li><a href="https://sandboxd.swayam.li/">sandboxd</a> &mdash; Run code you don't trust: a Go daemon that compiles and runs untrusted code in any configured language inside NsJail, as user nobody, with no network, behind a JSON API.</li>
-    <li><a href="https://sdg.swayam.li/">SGD</a> &mdash; Stop one busy job from slowing every other job: per-job budgets for expensive Linux system calls, built on seccomp user notification. No kernel module, no root to enforce.</li>
+    <li><a href="https://github.swayam.li/api2mcp/">api2mcp</a> <span>Serve any OpenAPI 3.x / Swagger 2.x API as a local MCP (Model Context Protocol) server over stdio, proxying tool calls to the upstream HTTP API.</span></li>
+    <li><a href="https://github.swayam.li/boid/">boid</a> <span>a simulator for boids flocking algorithm in go</span></li>
+    <li><a href="https://github.swayam.li/crawler/">crawler</a> <span>A web crawler that backs off: a self-hosted Go crawler that obeys robots.txt, paces each domain, retries with backoff, resumes after a crash, and is steered from a Next.js dashboard.</span></li>
+    <li><a href="https://github.swayam.li/dextro-site/">dextro site</a> <span>Homepage and privacy policy for dextro</span></li>
+    <li><a href="https://github.swayam.li/dnsr/">dnsr</a> <span>A DNS resolver in Go built from scratch: its own wire-format codec, iterative resolution from the root servers, DNSSEC validation, and a recursive server over UDP, TCP and DNS over TLS.</span></li>
+    <li><a href="https://github.swayam.li/Folio/">Folio</a> <span>NotebookLM-style app for asking questions about your PDFs, with every claim cited back to the page. FastAPI, pgvector and React.</span></li>
+    <li><a href="https://github.swayam.li/game_of_life/">game of life</a> <span>Conway's Game of Life in Go with Ebitengine, running in the browser via WebAssembly. Draw cells, pause and change the speed.</span></li>
+    <li><a href="https://github.swayam.li/grain/">grain</a> <span>A small falling-sand sandbox</span></li>
+    <li><a href="https://plugit.swayam.li/">plugit</a> <span>Turn any REST API (OpenAPI, Swagger, Postman) into a curated, safe MCP server for Claude, Codex, Cursor and VS Code. One local Go binary, no telemetry.</span></li>
+    <li><a href="https://sandboxd.swayam.li/">sandboxd</a> <span>Run code you don't trust: a Go daemon that compiles and runs untrusted code in any configured language inside NsJail, as user nobody, with no network, behind a JSON API.</span></li>
+    <li><a href="https://sdg.swayam.li/">SGD</a> <span>Stop one busy job from slowing every other job: per-job budgets for expensive Linux system calls, built on seccomp user notification. No kernel module, no root to enforce.</span></li>
     <!-- projects:end -->
   </ul>
 </section>
 
 <section class="contact">
-  <h2>Contact</h2>
-  <p>Let's connect!</p>
-  <ul>
-    <li>Portfolio: <a href="https://www.swayam.li">swayam.li</a></li>
-    <li>GitHub: <a href="https://github.com/swayam5342" target="_blank">@swayam5342</a></li>
-    <!--email_off-->24f2002242@ds.study.iitm.ac.in<!--/email_off-->
-  </ul>
+  <h2>cat ~/contact</h2>
+  <dl>
+    <dt>site</dt><dd><a href="https://www.swayam.li">swayam.li</a></dd>
+    <dt>github</dt><dd><a href="https://github.com/swayam5342">@swayam5342</a></dd>
+    <dt>email</dt><dd><!--email_off-->swayamisworking@gmail.com<!--/email_off--></dd>
+  </dl>
 </section>
 
 <footer>
-  &copy; 2025 swayam. All rights reserved.
+  <p>&copy; 2026 swayam <span class="cursor" aria-hidden="true"></span></p>
 </footer>
 
+</main>
 </body>
 </html>
-
