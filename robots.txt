@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 Sitemap: https://github.swayam.li/sitemap.xml
-# Project sites on their own domains, listed for discovery (each sitemap holds only its own host's URLs)
-Sitemap: https://core.plugit.swayam.li/sitemap-index.xml
 
 # LLM-readable index of the projects (https://llmstxt.org)
 # llms.txt: https://github.swayam.li/llms.txt
