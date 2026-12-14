@@ -16,7 +16,8 @@
 - [game of life](https://github.swayam.li/game_of_life/): Conway's Game of Life in Go with Ebitengine, running in the browser via WebAssembly. Draw cells, pause and change the speed.
 - [grain](https://github.swayam.li/grain/): A small falling-sand sandbox
 - [pdftriage](https://github.swayam.li/pdftriage/): Static malicious-PDF triage CLI in Go: 11 detection rules mapped to MITRE ATT&CK, a 0-100 risk score, standard library only.
-- [plugit](https://plugit.swayam.li/): Turn any REST API (OpenAPI, Swagger, Postman) into a curated, safe MCP server for Claude, Codex, Cursor and VS Code. One local Go binary, no telemetry.
+- [plugit](https://plugit.swayam.li/): Turn any API (OpenAPI, Swagger, Postman, GraphQL or a HAR browser capture) into a curated, safe MCP server for Claude, Codex, Cursor and VS Code. One local Go binary, no telemetry.
+- [plugit core](https://core.plugit.swayam.li/): Go library that turns an API description (OpenAPI, Swagger, Postman, GraphQL, HAR) into a curated, safe MCP server. Read-only by default, secrets redacted, credentials bound to one origin. The engine behind PlugIt.
 - [sandboxd](https://sandboxd.swayam.li/): Run code you don't trust: a Go daemon that compiles and runs untrusted code in any configured language inside NsJail, as user nobody, with no network, behind a JSON API.
 - [SGD](https://sdg.swayam.li/): Stop one busy job from slowing every other job: per-job budgets for expensive Linux system calls, built on seccomp user notification. No kernel module, no root to enforce.
 - [sigmatest](https://github.swayam.li/sigmatest/): Convert Sigma detection rules into readable queries and test them against JSON logs. Written in Go.
