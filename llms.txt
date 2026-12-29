@@ -25,3 +25,4 @@
 - [SGD](https://sdg.swayam.li/): Stop one busy job from slowing every other job: per-job budgets for expensive Linux system calls, built on seccomp user notification. No kernel module, no root to enforce.
 - [sigmatest](https://github.swayam.li/sigmatest/): Convert Sigma detection rules into readable queries and test them against JSON logs. Written in Go.
 - [stillfires](https://github.swayam.li/stillfires/): Finds Sigma rules that went quiet because the logs changed, not because nothing happened
+- [subleq](https://github.swayam.li/subleq/): A computer with one instruction, in Go: processor, assembler, debugger and a window for games
